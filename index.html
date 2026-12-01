@@ -122,6 +122,7 @@ footer a{color:inherit;margin-right:14px}
     </div>
     <div class="bar">
       <button class="primary" id="copy" type="button">Copy text</button>
+      <button id="cstat" type="button">Copy stats</button>
       <button id="clear" type="button">Clear text</button>
       <span class="sp"></span>
     </div>
@@ -134,7 +135,7 @@ footer a{color:inherit;margin-right:14px}
 
   <article>
     <h2>How to use this word counter</h2>
-    <p>Paste or type into the box above. The word, character, sentence, and paragraph counts update with every keystroke, so you can check a limit while you write. Use the character limit menu to track a specific cap, Copy text to take your draft with you, or Clear text to start fresh.</p>
+    <p>Paste or type into the box above. The word, character, sentence, and paragraph counts update with every keystroke, so you can check a limit while you write. Use the character limit menu to track a specific cap, Copy text to take your draft with you, Copy stats to copy just the counts without your text, or Clear text to start fresh.</p>
 
     <h2>How the counts work</h2>
     <ul>
@@ -257,6 +258,14 @@ footer a{color:inherit;margin-right:14px}
     try{
       navigator.clipboard.writeText(t.value).then(function(){done('Copied')},function(){t.select();done('Select and copy')});
     }catch(e){t.select();done('Select and copy')}
+  });
+  $('cstat').addEventListener('click',function(){
+    var b=this,L=['Words: '+$('w').textContent,'Characters: '+$('c').textContent,'Characters without spaces: '+$('cn').textContent,'Sentences: '+$('s').textContent,'Paragraphs: '+$('p').textContent,'Reading time: '+$('rt').textContent,'Speaking time: '+$('st').textContent];
+    var lim=parseInt($('lim').value,10);
+    if(lim>0)L.push('Character limit: '+lim.toLocaleString()+' ('+$('lm').textContent+')');
+    function done(m){b.textContent=m;setTimeout(function(){b.textContent='Copy stats'},1500)}
+    try{navigator.clipboard.writeText(L.join('\n')).then(function(){done('Copied')},function(){done('Copy failed')})}
+    catch(e){done('Copy failed')}
   });
   try{var d=localStorage.getItem('wc-draft');if(d)t.value=d}catch(e){}
   var cb=$('cb'),cs=null;
