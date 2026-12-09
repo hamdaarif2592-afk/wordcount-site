@@ -47,9 +47,6 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 article p,article li{max-width:68ch}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer a{color:inherit;margin-right:14px}
-#cb{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.9rem;z-index:20}
-#cb p{margin:0;flex:1 1 260px}
-#cb a{color:var(--accent)}
 
 .opts input[type=text]{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 textarea.in{min-height:140px;border-bottom:1px solid var(--line)}
@@ -139,11 +136,6 @@ textarea.outp{min-height:140px}
   </footer>
 </main>
 
-<div id="cb" role="dialog" aria-label="Cookie consent" hidden>
-  <p>We use cookies for analytics and ads. You can accept or decline. Nothing you type is collected.</p>
-  <button class="primary" id="cok" type="button">Accept</button>
-  <button id="cno" type="button">Decline</button>
-</div>
 
 <script>
 (function(){
@@ -168,16 +160,6 @@ textarea.outp{min-height:140px}
   });
   update();
 
-  var cb=$('cb'),cs=null;
-  try{cs=localStorage.getItem('consent')}catch(e){}
-  if(!cs)cb.hidden=false;
-  function choose(v){
-    try{localStorage.setItem('consent',v)}catch(e){}
-    cb.hidden=true;
-    // If v==='yes', load analytics and ad scripts here.
-  }
-  $('cok').addEventListener('click',function(){choose('yes')});
-  $('cno').addEventListener('click',function(){choose('no')});
 
 })();
 </script>

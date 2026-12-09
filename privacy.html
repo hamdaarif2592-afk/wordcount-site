@@ -47,9 +47,6 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 article p,article li{max-width:68ch}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer a{color:inherit;margin-right:14px}
-#cb{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.9rem;z-index:20}
-#cb p{margin:0;flex:1 1 260px}
-#cb a{color:var(--accent)}
 
 article h2:first-child{margin-top:8px}
 .page{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 22px 22px}
@@ -64,22 +61,22 @@ article h2:first-child{margin-top:8px}
   <h1>Privacy Policy</h1>
   <div class="page"><article>
     <h2>Privacy policy</h2>
-    <p>Last updated December 1, 2026.</p>
+    <p>Last updated December 9, 2026.</p>
     <p>This policy explains what happens when you use wordcount.win (“the site”).</p>
     <h2>The text you enter</h2>
     <p>The tools run in your browser. Text you type or paste is not sent to our servers and we cannot see it. The Word Counter saves your draft in your browser’s local storage on your own device so a refresh doesn’t lose it. Clearing the text, or clearing your browser data, removes it.</p>
     <h2>Information collected automatically</h2>
     <p>The site is hosted and delivered through Cloudflare, which processes technical data such as IP addresses to deliver pages and protect the site from abuse. We use Cloudflare Web Analytics to see aggregate usage, such as page views, countries, and devices. It is designed to work without cookies or tracking individual visitors across sites.</p>
     <h2>Cookies and local storage</h2>
-    <p>The site stores your cookie banner choice in your browser’s local storage. If we show ads, advertising partners may use cookies or similar technologies as described below.</p>
+    <p>The Word Counter saves your draft in your browser’s local storage, as described above. If we show ads, advertising partners may use cookies or similar technologies as described below.</p>
     <h2>Advertising</h2>
-    <p>We may show ads served by Google AdSense or similar networks. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites. You can manage personalized advertising in your Google Ad Settings or opt out at aboutads.info. You can opt out of personalized ads using the links above.</p>
+    <p>We may show ads served by Google AdSense or similar networks. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites. You can manage personalized advertising in your Google Ad Settings or opt out at aboutads.info. Visitors in the European Economic Area, the United Kingdom, and Switzerland, and in certain US states, are shown a consent or opt-out message from Google where the law requires it. You can opt out of personalized ads using the links above.</p>
     <h2>Fonts</h2>
     <p>The site loads fonts from Google Fonts, which means your browser requests files from Google’s servers and Google can receive your IP address.</p>
     <h2>Third-party badges and images</h2>
     <p>The home page shows a “Featured on LaunchBuff” badge. The badge image is loaded from launchbuff.com, so your browser requests it from their servers, and they can receive technical information such as your IP address. We don’t control how third-party sites handle that data.</p>
     <h2>Your choices</h2>
-    <p>You can decline cookies in the banner, clear your browser’s stored data at any time, or contact us to ask questions about this policy.</p>
+    <p>You can use the consent or opt-out message where it appears, clear your browser’s stored data at any time, or contact us to ask questions about this policy.</p>
     <h2>Children</h2>
     <p>The site is not directed at children under 13, and we don’t knowingly collect personal information from them.</p>
     <h2>Changes</h2>
@@ -93,28 +90,6 @@ article h2:first-child{margin-top:8px}
   </footer>
 </main>
 
-<div id="cb" role="dialog" aria-label="Cookie consent" hidden>
-  <p>We use cookies for analytics and ads. You can accept or decline. Nothing you type is collected. <a href="https://wordcount.win/privacy">Privacy policy</a></p>
-  <button class="primary" id="cok" type="button">Accept</button>
-  <button id="cno" type="button">Decline</button>
-</div>
 
-<script>
-(function(){
-  var $=function(id){return document.getElementById(id)};
-
-  var cb=$('cb'),cs=null;
-  try{cs=localStorage.getItem('consent')}catch(e){}
-  if(!cs)cb.hidden=false;
-  function choose(v){
-    try{localStorage.setItem('consent',v)}catch(e){}
-    cb.hidden=true;
-    // If v==='yes', load analytics and ad scripts here.
-  }
-  $('cok').addEventListener('click',function(){choose('yes')});
-  $('cno').addEventListener('click',function(){choose('no')});
-
-})();
-</script>
 </body>
 </html>
