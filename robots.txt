@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://wordcount.win/sitemap.xml
+Sitemap: https://wordcount.win/sitemap.txt
