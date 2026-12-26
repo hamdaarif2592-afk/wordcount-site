@@ -51,14 +51,21 @@ footer a{color:inherit;margin-right:14px}
 article h2:first-child{margin-top:8px}
 .page{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 22px 22px}
 .page a{color:var(--accent)}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.hdr{max-width:920px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.site-header nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.site-header nav a{font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.site-header a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2072708351523444"
      crossorigin="anonymous"></script>
 </head>
 <body>
+<header class="site-header"><div class="hdr"><a class="brand" href="https://wordcount.win/">Word Counter</a><nav aria-label="Main"><a href="https://wordcount.win/tools">Tools</a><a href="https://wordcount.win/guides">Guides</a><a href="https://wordcount.win/about">About</a><a href="https://wordcount.win/contact" aria-current="page">Contact</a></nav></div></header>
 <main>
-  <p style="margin:0 0 14px"><a href="https://wordcount.win/" style="color:var(--accent);font-family:var(--head);font-weight:600;text-decoration:none">← Word Counter</a></p>
-  <h1>Contact</h1>
+    <h1>Contact</h1>
   <div class="page"><article>
     <h2>Contact us</h2>
     <p>Questions, bug reports, or ideas for new tools are welcome. Email us at <a href="mailto:hamda.arif2592@gmail.com">hamda.arif2592@gmail.com</a>.</p>

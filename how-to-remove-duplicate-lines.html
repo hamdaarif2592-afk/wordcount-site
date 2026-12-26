@@ -66,12 +66,20 @@ textarea.outp{min-height:140px}
 .cnt{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 @media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}.row{grid-template-columns:1fr auto}.track{grid-column:1/-1;order:3}}
 .sum{padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.hdr{max-width:920px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.site-header nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.site-header nav a{font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.site-header a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2072708351523444"
      crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does removing duplicates keep the original order?", "acceptedAnswer": {"@type": "Answer", "text": "In Excel, Google Sheets, and the online tool, the first copy of each item stays where it was and later copies are removed, so the order is kept. Sorting is a separate step."}}, {"@type": "Question", "name": "Is Excel’s Remove Duplicates case-sensitive?", "acceptedAnswer": {"@type": "Answer", "text": "No. Excel treats “Apple” and “apple” as the same value. If you need them kept apart, use a different method, such as a formula that compares exact matches."}}, {"@type": "Question", "name": "Why do two lines look identical but aren’t removed?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one has an extra space at the start or end, or a different capital letter. Trim the spaces first. In the online tool, leave Trim whitespace on, and turn on Ignore case if capitals should not matter."}}, {"@type": "Question", "name": "How can I find duplicates without deleting them?", "acceptedAnswer": {"@type": "Answer", "text": "In Excel, select the cells and use Home, then Conditional Formatting, then Highlight Cells Rules, then Duplicate Values. The repeated entries are highlighted, and nothing is removed."}}]}</script>
 </head>
 <body>
+<header class="site-header"><div class="hdr"><a class="brand" href="https://wordcount.win/">Word Counter</a><nav aria-label="Main"><a href="https://wordcount.win/tools">Tools</a><a href="https://wordcount.win/guides" aria-current="page">Guides</a><a href="https://wordcount.win/about">About</a><a href="https://wordcount.win/contact">Contact</a></nav></div></header>
 <main>
   <h1>How to Remove Duplicate Lines</h1>
   <p class="lede">Three ways to clean a list: use the free tool below, or do it in Excel, Google Sheets, or a text editor. Everything in the tool runs in your browser.</p>

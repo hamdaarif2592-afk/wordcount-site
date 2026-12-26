@@ -75,12 +75,20 @@ footer a{color:inherit;margin-right:14px}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
 }
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.hdr{max-width:920px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.site-header nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.site-header nav a{font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.site-header a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2072708351523444"
      crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many words is a 5 minute speech?", "acceptedAnswer": {"@type": "Answer", "text": "At a typical speaking pace of about 150 words per minute, a 5 minute speech is roughly 750 words. A 10 minute speech is about 1,500 words."}}, {"@type": "Question", "name": "How is reading time calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Reading time here assumes about 238 words per minute, a common average for adults reading silently. Slower or more technical text takes longer."}}, {"@type": "Question", "name": "How many words fit on a page?", "acceptedAnswer": {"@type": "Answer", "text": "As a rough guide, a single-spaced page in a standard 12-point font holds about 500 words, and a double-spaced page about 250. Fonts, margins, and formatting change this."}}, {"@type": "Question", "name": "Is my text saved or uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. All counting happens in your browser and your text is never sent to a server. A draft is kept in your browser’s local storage so a refresh doesn’t lose it, and Clear text removes it."}}]}</script>
 </head>
 <body>
+<header class="site-header"><div class="hdr"><a class="brand" href="https://wordcount.win/">Word Counter</a><nav aria-label="Main"><a href="https://wordcount.win/tools" aria-current="page">Tools</a><a href="https://wordcount.win/guides">Guides</a><a href="https://wordcount.win/about">About</a><a href="https://wordcount.win/contact">Contact</a></nav></div></header>
 <main>
   <h1>Word Counter</h1>
   <p class="lede">Type or paste your text to count words, characters, sentences, and reading time as you write. Nothing is uploaded; your text stays in your browser.</p>

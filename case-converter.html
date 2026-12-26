@@ -44,12 +44,20 @@ article p,article li{max-width:68ch}
 .other a{color:var(--accent);font-weight:600}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer a{color:inherit;margin-right:14px}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.hdr{max-width:920px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.site-header nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.site-header nav a{font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.site-header a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2072708351523444"
      crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is title case?", "acceptedAnswer": {"@type": "Answer", "text": "Title case capitalizes the main words in a heading and leaves short words like “a,” “of,” and “the” lowercase, except at the start. Style guides such as AP, APA, and Chicago have slightly different rules, so check your guide for edge cases."}}, {"@type": "Question", "name": "What is the difference between camelCase and PascalCase?", "acceptedAnswer": {"@type": "Answer", "text": "Both join words with no spaces and capitalize each new word. camelCase starts with a lowercase letter, like myVariableName, and PascalCase starts with a capital, like MyVariableName."}}, {"@type": "Question", "name": "When should I use snake_case or kebab-case?", "acceptedAnswer": {"@type": "Answer", "text": "snake_case, with underscores, is common for variable and file names in languages such as Python. kebab-case, with hyphens, is common in URLs, CSS class names, and file names."}}, {"@type": "Question", "name": "Will sentence case fix names and the word “I”?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sentence case lowercases everything except the first letter of each sentence, so names, acronyms, and the word “I” may need a quick manual fix."}}]}</script>
 </head>
 <body>
+<header class="site-header"><div class="hdr"><a class="brand" href="https://wordcount.win/">Word Counter</a><nav aria-label="Main"><a href="https://wordcount.win/tools" aria-current="page">Tools</a><a href="https://wordcount.win/guides">Guides</a><a href="https://wordcount.win/about">About</a><a href="https://wordcount.win/contact">Contact</a></nav></div></header>
 <main>
   <h1>Case Converter</h1>
   <p class="lede">Paste your text, then pick a case. Nothing is uploaded; conversion happens in your browser.</p>

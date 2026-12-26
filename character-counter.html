@@ -65,12 +65,20 @@ textarea.outp{min-height:140px}
 .row.over .cnt{color:#D13B3B;font-weight:600}
 .cnt{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 @media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}.row{grid-template-columns:1fr auto}.track{grid-column:1/-1;order:3}}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.hdr{max-width:920px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.site-header nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.site-header nav a{font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.site-header a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2072708351523444"
      crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many characters can an Instagram caption have?", "acceptedAnswer": {"@type": "Answer", "text": "An Instagram caption can be up to 2,200 characters and a bio up to 150. Only the first part of a long caption shows before the “more” button, so put the important words first."}}, {"@type": "Question", "name": "How many characters can a post on X have?", "acceptedAnswer": {"@type": "Answer", "text": "A standard post on X is limited to 280 characters. Links are counted as a fixed length no matter how long the address is, so the count here is a close guide rather than an exact match. Some paid accounts can write longer posts."}}, {"@type": "Question", "name": "How long should a meta description be?", "acceptedAnswer": {"@type": "Answer", "text": "Aim for roughly 120 to 160 characters. Google cuts descriptions by pixel width, not by character count, so the exact cutoff varies, and it sometimes rewrites the description it shows."}}, {"@type": "Question", "name": "Do spaces count as characters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on most platforms. This tool shows the total and the count without spaces, so you can use whichever one your platform needs."}}]}</script>
 </head>
 <body>
+<header class="site-header"><div class="hdr"><a class="brand" href="https://wordcount.win/">Word Counter</a><nav aria-label="Main"><a href="https://wordcount.win/tools" aria-current="page">Tools</a><a href="https://wordcount.win/guides">Guides</a><a href="https://wordcount.win/about">About</a><a href="https://wordcount.win/contact">Contact</a></nav></div></header>
 <main>
   <h1>Character Counter</h1>
   <p class="lede">Count characters and see how your text fits popular platform limits. Nothing leaves your browser.</p>
