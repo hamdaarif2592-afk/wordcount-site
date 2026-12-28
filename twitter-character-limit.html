@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twitter (X) Character Limit: What Counts Toward 280</title>
+<meta name="description" content="The X (Twitter) post limit is 280 characters, but links count as 23 and emoji as 2. See exactly what counts, with examples and a free counter that works like X.">
+<link rel="canonical" href="https://wordcount.win/twitter-character-limit">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#EEF2F7; --surface:#FFFFFF; --ink:#16213A; --muted:#5B6683; --line:#D5DCE8; --accent:#2446D6; --accent-ink:#FFFFFF;
+  --head:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--bg:#0F1524;--surface:#18203A;--ink:#E8ECF6;--muted:#9AA5C4;--line:#2B3556;--accent:#7C95FF;--accent-ink:#0F1524}
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0F1524;--surface:#18203A;--ink:#E8ECF6;--muted:#9AA5C4;--line:#2B3556;--accent:#7C95FF;--accent-ink:#0F1524}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65}
+main{max-width:920px;margin:0 auto;padding:28px 18px 120px}
+h1{font-family:var(--head);font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-family:var(--head);font-size:1.4rem;margin:36px 0 8px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 22px;max-width:60ch}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:.95rem}
+.opts select,.opts input[type=number]{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.opts input[type=number]{width:5.5em}
+.opts label.chk{display:flex;gap:6px;align-items:center}
+textarea{display:block;width:100%;min-height:280px;resize:vertical;border:0;padding:18px;background:transparent;color:var(--ink);font:inherit;line-height:1.7}
+textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+button{font:600 .9rem var(--head);padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ad{margin:22px 0 0}
+.other{margin-top:28px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.other a{color:var(--accent);font-weight:600}
+article p,article li{max-width:68ch}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer a{color:inherit;margin-right:14px}
+
+.opts input[type=text]{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+textarea.in{min-height:140px;border-bottom:1px solid var(--line)}
+textarea.outp{min-height:140px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:12px 14px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--head);font-size:clamp(1.3rem,4vw,2rem);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted)}
+.plat{padding:6px 16px 14px}
+.row{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr auto;gap:6px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.95rem}
+.row:first-child{border-top:0}
+.track{height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent)}
+.row.over .fill{background:#D13B3B}
+.row.over .cnt{color:#D13B3B;font-weight:600}
+.cnt{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}.row{grid-template-columns:1fr auto}.track{grid-column:1/-1;order:3}}
+.pvlabel{padding:10px 16px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.pv{padding:6px 16px 14px;white-space:pre-wrap;word-break:break-word;font-size:.98rem}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.hdr{max-width:920px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.site-header nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.site-header nav a{font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.site-header a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sum{padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2072708351523444"
+     crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the character limit on X (Twitter)?", "acceptedAnswer": {"@type": "Answer", "text": "A post on a standard account can be up to 280 characters, counted by weight. Most letters, numbers, spaces, and punctuation count as 1, while links, emoji, and Chinese, Japanese, and Korean characters count differently."}}, {"@type": "Question", "name": "Why does X say my post is too long when I counted 280?", "acceptedAnswer": {"@type": "Answer", "text": "Because X counts by weight, not by plain letters. Every link counts as 23 characters, and emoji and characters from Chinese, Japanese, and Korean count as 2 each. A post that looks like 270 characters can still go over."}}, {"@type": "Question", "name": "Does a long link use up the whole limit?", "acceptedAnswer": {"@type": "Answer", "text": "No. X shortens links, and every link counts as 23 characters no matter how long it is, so a very long address and a short one use the same space."}}, {"@type": "Question", "name": "Do photos and videos count toward the limit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Attached images and videos don’t use up characters in the text of your post."}}, {"@type": "Question", "name": "Can I write longer posts?", "acceptedAnswer": {"@type": "Answer", "text": "Paid X Premium plans allow much longer posts, with limits that depend on the plan, and the timeline shows a preview with a “Show more” link. Check X’s help pages for the current limit for your account."}}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="hdr"><a class="brand" href="https://wordcount.win/">Word Counter</a><nav aria-label="Main"><a href="https://wordcount.win/tools">Tools</a><a href="https://wordcount.win/guides" aria-current="page">Guides</a><a href="https://wordcount.win/about">About</a><a href="https://wordcount.win/contact">Contact</a></nav></div></header>
+<main>
+  <h1>Twitter (X) Character Limit: How Many Characters in a Post?</h1>
+  <p class="lede">The limit is 280, but links, emoji, and some alphabets count differently. Type your post below to see its count the way X counts it.</p>
+  <section class="tool" aria-label="X post character counter">
+    <div class="stats" style="grid-template-columns:repeat(4,1fr)" role="status" aria-live="polite">
+      <div class="stat"><b id="tot">0</b><span>Counted (limit 280)</span></div>
+      <div class="stat"><b id="rem">280</b><span>Left</span></div>
+      <div class="stat"><b id="lk">0</b><span>Links (23 each)</span></div>
+      <div class="stat"><b id="em">0</b><span>Emoji (2 each)</span></div>
+    </div>
+    <label for="t" style="position:absolute;left:-9999px">Your post</label>
+    <textarea id="t" class="in" placeholder="Type or paste your post here…"></textarea>
+    <div class="plat" style="padding:12px 16px"><div class="track"><div class="fill" id="fill"></div></div></div>
+    <div class="sum" id="note">Counted the way X counts. This is a close estimate, so check the post box before you publish.</div>
+    <div class="bar"><button class="primary" id="copy" type="button">Copy text</button><button id="clear" type="button">Clear</button></div>
+  </section>
+  <!-- Ad slot: paste your ad unit here once approved -->
+  <div class="ad" id="ad-slot"></div>
+
+  <div class="other">More free tools: <a href="https://wordcount.win/">Word Counter</a>, <a href="https://wordcount.win/character-counter">Character Counter</a>, <a href="https://wordcount.win/case-converter">Case Converter</a>, <a href="https://wordcount.win/slug-generator">Slug Generator</a>, <a href="https://wordcount.win/lorem-ipsum">Lorem Ipsum Generator</a> and <a href="https://wordcount.win/remove-duplicate-lines">Remove Duplicate Lines</a>.</div>
+
+  <article>
+    <h2>The short answer</h2>
+    <p>A post on X (formerly Twitter) can be up to <strong>280 characters</strong> on a standard account. X counts by <em>weight</em>, not by plain letters: most letters, numbers, spaces, and punctuation count as 1, every <strong>link counts as 23</strong>, and <strong>emoji and Chinese, Japanese, and Korean characters count as 2</strong>. The counter above applies those rules as you type.</p>
+    <h2>How X counts characters</h2>
+    <ul>
+      <li><strong>Letters, numbers, spaces, and common punctuation:</strong> 1 each.</li>
+      <li><strong>Links:</strong> 23 each, however long the address is, because X shortens them.</li>
+      <li><strong>Emoji:</strong> 2 each. A single emoji can be made of several parts, but it still counts as 2.</li>
+      <li><strong>Chinese, Japanese, and Korean characters:</strong> 2 each, which is why such a post fits about half as many characters.</li>
+      <li><strong>Line breaks:</strong> they count as characters too.</li>
+    </ul>
+    <h2>Examples</h2>
+    <ul>
+      <li>“Free text tools that run in your browser. https://wordcount.win” is 63 plain characters, but counts as <strong>65</strong> on X, because the link counts as 23.</li>
+      <li>“Launch day” followed by three rocket emoji looks like 14 characters, but counts as <strong>17</strong>.</li>
+      <li>Seven Japanese characters count as <strong>14</strong>.</li>
+      <li>A 47-character web address still counts as just <strong>23</strong>.</li>
+    </ul>
+    <h2>What does not use up characters</h2>
+    <ul>
+      <li>Attached photos, videos, and GIFs.</li>
+      <li>In replies, the usernames at the very start generally don’t count against the limit.</li>
+    </ul>
+    <h2>Longer posts</h2>
+    <p>Paid X Premium plans allow much longer posts. The timeline shows a preview with a “Show more” link, and the exact limit depends on the plan, so check X’s help pages for the current figure. Everyone else works with the 280 limit.</p>
+    <h2>Other X limits</h2>
+    <p>Profile fields have their own limits. The bio is commonly listed as 160 characters and the display name as 50, but check the app, because X can change them.</p>
+    <h2>How to shorten a post that is too long</h2>
+    <ul>
+      <li>Cut filler words like “really,” “just,” and “very.”</li>
+      <li>Use contractions and numerals (“it’s,” “5” instead of “five”).</li>
+      <li>Remove extra spaces and unnecessary line breaks.</li>
+      <li>Trim hashtags and keep only the one or two that matter.</li>
+      <li>Replace an emoji or two with words, or the other way around, depending on which saves space.</li>
+      <li>Split the idea into a thread, and remember that numbering like “1/3” also counts.</li>
+    </ul>
+    <h2>Frequently asked questions</h2>
+    <p><strong>What is the character limit on X (Twitter)?</strong> A post on a standard account can be up to 280 characters, counted by weight. Most letters, numbers, spaces, and punctuation count as 1, while links, emoji, and Chinese, Japanese, and Korean characters count differently.</p>
+    <p><strong>Why does X say my post is too long when I counted 280?</strong> Because X counts by weight, not by plain letters. Every link counts as 23 characters, and emoji and characters from Chinese, Japanese, and Korean count as 2 each. A post that looks like 270 characters can still go over.</p>
+    <p><strong>Does a long link use up the whole limit?</strong> No. X shortens links, and every link counts as 23 characters no matter how long it is, so a very long address and a short one use the same space.</p>
+    <p><strong>Do photos and videos count toward the limit?</strong> No. Attached images and videos don’t use up characters in the text of your post.</p>
+    <p><strong>Can I write longer posts?</strong> Paid X Premium plans allow much longer posts, with limits that depend on the plan, and the timeline shows a preview with a “Show more” link. Check X’s help pages for the current limit for your account.</p>
+    <p>X can change its rules, so treat this as a close guide. For Instagram, LinkedIn, YouTube, and SEO limits, see the <a href="https://wordcount.win/character-counter">Character Counter</a>.</p>
+  </article>
+
+  <footer>
+    <a href="https://wordcount.win/">Word Counter</a><a href="https://wordcount.win/character-counter">Character Counter</a><a href="https://wordcount.win/case-converter">Case Converter</a><a href="https://wordcount.win/slug-generator">Slug Generator</a><a href="https://wordcount.win/lorem-ipsum">Lorem Ipsum</a><a href="https://wordcount.win/remove-duplicate-lines">Duplicate Lines</a><a href="https://wordcount.win/about">About</a><a href="https://wordcount.win/contact">Contact</a><a href="https://wordcount.win/privacy">Privacy</a><a href="https://wordcount.win/terms">Terms</a>
+    <p>© 2026 Word Counter. Free to use. See our <a href="https://wordcount.win/privacy">privacy policy</a> and <a href="https://wordcount.win/terms">terms</a>.</p>
+  </footer>
+</main>
+
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var TLD='com|org|net|io|co|win|app|dev|me|ly|ai|info|biz|us|uk|edu|gov|tv|xyz|site|online';
+  var URLRE=new RegExp('(?:https?:\\/\\/|www\\.)[^\\s]+|\\b[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.(?:'+TLD+')\\b(?:\\/[^\\s]*)?','gi');
+  var EP=null;try{EP=new RegExp('\\p{Extended_Pictographic}','u')}catch(e){}
+  function isEmoji(cp){if(cp<0x2000)return false;if(EP)return EP.test(String.fromCodePoint(cp));return cp>=0x1F000}
+  function weight(cp){return(cp<=4351||(cp>=8192&&cp<=8205)||(cp>=8208&&cp<=8223)||(cp>=8242&&cp<=8247))?1:2}
+  function count(text){
+    var links=0,emoji=0,other=0,w=0;
+    var rest=text.normalize('NFC').replace(URLRE,function(){links++;return ''});
+    var c=Array.from(rest),i=0;
+    while(i<c.length){
+      var cp=c[i].codePointAt(0);
+      if(cp>=0x1F1E6&&cp<=0x1F1FF){emoji++;w+=2;i++;if(i<c.length){var f=c[i].codePointAt(0);if(f>=0x1F1E6&&f<=0x1F1FF)i++}continue}
+      if(isEmoji(cp)){
+        emoji++;w+=2;i++;
+        while(i<c.length){
+          var n=c[i].codePointAt(0);
+          if(n===0xFE0F||n===0x20E3||(n>=0x1F3FB&&n<=0x1F3FF))i++;
+          else if(n===0x200D&&i+1<c.length&&isEmoji(c[i+1].codePointAt(0)))i+=2;
+          else break;
+        }
+        continue;
+      }
+      var wt=weight(cp);w+=wt;if(wt===2)other++;i++;
+    }
+    return {total:w+links*23,links:links,emoji:emoji,other:other,plain:Array.from(text).length};
+  }
+
+  var t=$('t');
+  function update(){
+    var r=count(t.value),left=280-r.total;
+    $('tot').textContent=r.total.toLocaleString();
+    $('rem').textContent=left.toLocaleString();
+    $('lk').textContent=r.links;
+    $('em').textContent=r.emoji;
+    $('fill').style.width=Math.min(100,r.total/280*100)+'%';
+    $('fill').style.background=r.total>280?'#D13B3B':'';
+    $('note').textContent=r.total>280?('Over by '+(r.total-280)+'. Shorten your post before you publish.'):'Counted the way X counts. This is a close estimate, so check the post box before you publish.';
+  }
+  t.addEventListener('input',update);
+  $('clear').addEventListener('click',function(){t.value='';update();t.focus()});
+  $('copy').addEventListener('click',function(){
+    var b=this;
+    function done(m){b.textContent=m;setTimeout(function(){b.textContent='Copy text'},1500)}
+    try{navigator.clipboard.writeText(t.value).then(function(){done('Copied')},function(){t.select();done('Select and copy')})}
+    catch(e){t.select();done('Select and copy')}
+  });
+  update();
+
+})();
+</script>
+</body>
+</html>
