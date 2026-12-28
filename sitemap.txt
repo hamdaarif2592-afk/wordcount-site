@@ -14,3 +14,4 @@ https://wordcount.win/tools
 https://wordcount.win/guides
 https://wordcount.win/how-many-words
 https://wordcount.win/title-case-rules
+https://wordcount.win/meta-description-length

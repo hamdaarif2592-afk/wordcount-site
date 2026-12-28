@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meta Description Length: How Long Should It Be? (Checker)</title>
+<meta name="description" content="How long should a meta description be? Google sets no fixed limit, but snippets get cut off. See the practical range, how to write one, and check yours with a free preview.">
+<link rel="canonical" href="https://wordcount.win/meta-description-length">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#EEF2F7; --surface:#FFFFFF; --ink:#16213A; --muted:#5B6683; --line:#D5DCE8; --accent:#2446D6; --accent-ink:#FFFFFF;
+  --head:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--bg:#0F1524;--surface:#18203A;--ink:#E8ECF6;--muted:#9AA5C4;--line:#2B3556;--accent:#7C95FF;--accent-ink:#0F1524}
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0F1524;--surface:#18203A;--ink:#E8ECF6;--muted:#9AA5C4;--line:#2B3556;--accent:#7C95FF;--accent-ink:#0F1524}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65}
+main{max-width:920px;margin:0 auto;padding:28px 18px 120px}
+h1{font-family:var(--head);font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-family:var(--head);font-size:1.4rem;margin:36px 0 8px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 22px;max-width:60ch}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:.95rem}
+.opts select,.opts input[type=number]{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.opts input[type=number]{width:5.5em}
+.opts label.chk{display:flex;gap:6px;align-items:center}
+textarea{display:block;width:100%;min-height:280px;resize:vertical;border:0;padding:18px;background:transparent;color:var(--ink);font:inherit;line-height:1.7}
+textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+button{font:600 .9rem var(--head);padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ad{margin:22px 0 0}
+.other{margin-top:28px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.other a{color:var(--accent);font-weight:600}
+article p,article li{max-width:68ch}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer a{color:inherit;margin-right:14px}
+
+.opts input[type=text]{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+textarea.in{min-height:140px;border-bottom:1px solid var(--line)}
+textarea.outp{min-height:140px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:12px 14px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--head);font-size:clamp(1.3rem,4vw,2rem);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted)}
+.plat{padding:6px 16px 14px}
+.row{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr auto;gap:6px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.95rem}
+.row:first-child{border-top:0}
+.track{height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent)}
+.row.over .fill{background:#D13B3B}
+.row.over .cnt{color:#D13B3B;font-weight:600}
+.cnt{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}.row{grid-template-columns:1fr auto}.track{grid-column:1/-1;order:3}}
+.pvlabel{padding:10px 16px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.pv{padding:6px 16px 14px;white-space:pre-wrap;word-break:break-word;font-size:.98rem}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.hdr{max-width:920px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.site-header nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.site-header nav a{font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.site-header a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.flab{display:block;padding:12px 16px 4px;border-top:1px solid var(--line);font-family:var(--head);font-weight:600;font-size:.9rem}
+.fld{display:block;width:calc(100% - 32px);margin:0 16px 12px;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.fld:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.serp{padding:14px 16px;border-top:1px solid var(--line)}
+.slab{font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.surl{font-size:.85rem;color:var(--muted)}
+.stl{font-size:1.15rem;color:var(--accent);font-family:Arial,Helvetica,sans-serif;margin:2px 0;word-break:break-word}
+.sds{font-size:.92rem;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5;word-break:break-word}
+code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:.9em;word-break:break-word}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2072708351523444"
+     crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the ideal meta description length?", "acceptedAnswer": {"@type": "Answer", "text": "Google doesn’t set one. It says there is no limit on length, but snippets are cut to fit the width of the device. SEO tools commonly suggest roughly 70 to 155 characters, which keeps the important part in view on most screens."}}, {"@type": "Question", "name": "Why does Google show a different description from mine?", "acceptedAnswer": {"@type": "Answer", "text": "Google sometimes builds the snippet from text on the page when it thinks that answers the search better than your meta description. This is normal and depends on the query."}}, {"@type": "Question", "name": "Do I need a meta description on every page?", "acceptedAnswer": {"@type": "Answer", "text": "Not strictly, since Google can generate a snippet from the page. But a unique, accurate description gives you control over what searchers see, and a missing one is better than the same text copied across many pages."}}, {"@type": "Question", "name": "Is the limit measured in characters or pixels?", "acceptedAnswer": {"@type": "Answer", "text": "Search results are cut by width, which is measured in pixels, so a character count is only an estimate. Wide letters like “W” take up more room than narrow ones like “i.”"}}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="hdr"><a class="brand" href="https://wordcount.win/">Word Counter</a><nav aria-label="Main"><a href="https://wordcount.win/tools">Tools</a><a href="https://wordcount.win/guides" aria-current="page">Guides</a><a href="https://wordcount.win/about">About</a><a href="https://wordcount.win/contact">Contact</a></nav></div></header>
+<main>
+  <h1>Meta Description Length: How Long Should It Be?</h1>
+  <p class="lede">Google has no fixed limit, but long descriptions get cut off. Check your title and description below and see how they might look in search results.</p>
+  <section class="tool" aria-label="Meta description checker">
+    <div class="stats" style="grid-template-columns:repeat(3,1fr)" role="status" aria-live="polite">
+      <div class="stat"><b id="tc">0</b><span>Title characters (about 60)</span></div>
+      <div class="stat"><b id="dc">0</b><span>Description characters</span></div>
+      <div class="stat"><b id="vd" style="font-size:1.1rem;line-height:1.3">Add a description</b><span>Length check</span></div>
+    </div>
+    <label for="ttl" class="flab">Page title</label>
+    <input id="ttl" type="text" class="fld" placeholder="Free Word Counter Online – Word Count Checker">
+    <label for="desc" class="flab">Meta description</label>
+    <textarea id="desc" class="in" style="min-height:110px" placeholder="Write or paste your meta description here…"></textarea>
+    <div class="serp">
+      <div class="slab">Desktop preview (approximate)</div>
+      <div class="surl">https://example.com › your-page</div>
+      <div class="stl" id="pt">Your page title</div>
+      <div class="sds" id="pd">Your description appears here.</div>
+      <div class="slab" style="margin-top:14px">Mobile preview (approximate)</div>
+      <div class="sds" id="pm">Your description appears here.</div>
+    </div>
+    <div class="bar"><button class="primary" id="copy" type="button">Copy HTML tag</button><button id="clear" type="button">Clear</button></div>
+  </section>
+  <!-- Ad slot: paste your ad unit here once approved -->
+  <div class="ad" id="ad-slot"></div>
+
+  <div class="other">More free tools: <a href="https://wordcount.win/">Word Counter</a>, <a href="https://wordcount.win/character-counter">Character Counter</a>, <a href="https://wordcount.win/case-converter">Case Converter</a>, <a href="https://wordcount.win/slug-generator">Slug Generator</a>, <a href="https://wordcount.win/lorem-ipsum">Lorem Ipsum Generator</a> and <a href="https://wordcount.win/remove-duplicate-lines">Remove Duplicate Lines</a>.</div>
+
+  <article>
+    <h2>The short answer</h2>
+    <p>Google says there is <strong>no limit</strong> on how long a meta description can be, but the snippet is cut off as needed, typically to fit the width of the device. In practice, aim for roughly <strong>70 to 155 characters</strong> and put the most important words first, so nothing essential is lost if it gets trimmed. The checker above shows how a description might look and flags when it is likely to be cut off.</p>
+    <h2>Why there is no single perfect number</h2>
+    <ul>
+      <li><strong>Width, not characters.</strong> Search results are cut by pixel width. Wide letters like “W” take more space than narrow ones, so two descriptions of the same character count can display differently.</li>
+      <li><strong>Different screens.</strong> Phones show fewer characters per line than desktops, so mobile snippets often look shorter.</li>
+      <li><strong>Google can rewrite it.</strong> Google sometimes uses text from your page instead of your description, if it thinks that answers the search better.</li>
+      <li><strong>It changes over time.</strong> Google has never published a fixed limit, and the amount it shows has changed before.</li>
+    </ul>
+    <h2>Suggested lengths (guides, not rules)</h2>
+    <ul>
+      <li><strong>Meta description:</strong> about 70 to 155 characters. Much shorter wastes space, and much longer is likely to be trimmed.</li>
+      <li><strong>Title tag:</strong> about 50 to 60 characters. Titles are also cut by width, so keep the key words near the start.</li>
+    </ul>
+    <h2>How to write a good meta description</h2>
+    <ol>
+      <li><strong>Describe the page accurately.</strong> Tell searchers what they will find. Don’t promise things the page doesn’t deliver.</li>
+      <li><strong>Lead with the useful part.</strong> Put the main topic and the benefit in the first line.</li>
+      <li><strong>Write for people.</strong> Google advises against descriptions that are only a list of keywords, since they give users no clear idea of the page and are less likely to be shown.</li>
+      <li><strong>Make each one unique.</strong> The same description copied across many pages isn’t helpful. Having none is better than a duplicate.</li>
+      <li><strong>Mention what makes the page worth clicking.</strong> For example “free,” “no sign-up,” or “with examples,” if it’s true.</li>
+      <li><strong>Add a call to action if it fits naturally,</strong> such as “Try it free” or “See the steps.”</li>
+    </ol>
+    <h2>Before and after</h2>
+    <p><strong>A keyword list (weak):</strong> word counter, count words, free word counter, online word counter, word count tool</p>
+    <p><strong>A clear description (better):</strong> Free online word counter and word count checker. Count words, characters, sentences, and paragraphs, with reading and speaking time. Nothing is uploaded.</p>
+    <h2>Does the meta description affect rankings?</h2>
+    <p>It is not treated as a direct ranking factor. A clear, accurate description can still help, because it can make more people click your result. Think of it as the pitch that goes with your title.</p>
+    <h2>How to add one to your page</h2>
+    <p>In the head section of the page’s HTML, add a tag like this, with your own text:</p>
+    <p><code>&lt;meta name="description" content="Your description here."&gt;</code></p>
+    <p>On WordPress, Wix, Shopify, and similar platforms, look for an SEO or “search appearance” section where you can type the description without editing code. The button above copies a ready-made tag.</p>
+    <h2>Frequently asked questions</h2>
+    <p><strong>What is the ideal meta description length?</strong> Google doesn’t set one. It says there is no limit on length, but snippets are cut to fit the width of the device. SEO tools commonly suggest roughly 70 to 155 characters, which keeps the important part in view on most screens.</p>
+    <p><strong>Why does Google show a different description from mine?</strong> Google sometimes builds the snippet from text on the page when it thinks that answers the search better than your meta description. This is normal and depends on the query.</p>
+    <p><strong>Do I need a meta description on every page?</strong> Not strictly, since Google can generate a snippet from the page. But a unique, accurate description gives you control over what searchers see, and a missing one is better than the same text copied across many pages.</p>
+    <p><strong>Is the limit measured in characters or pixels?</strong> Search results are cut by width, which is measured in pixels, so a character count is only an estimate. Wide letters like “W” take up more room than narrow ones like “i.”</p>
+    <p>Checking other limits too? The <a href="https://wordcount.win/character-counter">Character Counter</a> covers X, Instagram, LinkedIn, YouTube, and SMS.</p>
+  </article>
+
+  <footer>
+    <a href="https://wordcount.win/">Word Counter</a><a href="https://wordcount.win/character-counter">Character Counter</a><a href="https://wordcount.win/case-converter">Case Converter</a><a href="https://wordcount.win/slug-generator">Slug Generator</a><a href="https://wordcount.win/lorem-ipsum">Lorem Ipsum</a><a href="https://wordcount.win/remove-duplicate-lines">Duplicate Lines</a><a href="https://wordcount.win/about">About</a><a href="https://wordcount.win/contact">Contact</a><a href="https://wordcount.win/privacy">Privacy</a><a href="https://wordcount.win/terms">Terms</a>
+    <p>© 2026 Word Counter. Free to use. See our <a href="https://wordcount.win/privacy">privacy policy</a> and <a href="https://wordcount.win/terms">terms</a>.</p>
+  </footer>
+</main>
+
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function trunc(s,n){var a=Array.from(s);return a.length>n?a.slice(0,n-1).join('').replace(/\s+$/,'')+'…':s}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+  function update(){
+    var t=$('ttl').value,d=$('desc').value,tl=Array.from(t).length,dl=Array.from(d).length,v;
+    $('tc').textContent=tl;$('dc').textContent=dl;
+    if(dl===0)v='Add a description';
+    else if(dl<70)v='A bit short';
+    else if(dl<=155)v='Good length';
+    else v='May be cut off';
+    $('vd').textContent=v;
+    $('pt').textContent=t?trunc(t,60):'Your page title';
+    $('pd').textContent=d?trunc(d,155):'Your description appears here.';
+    $('pm').textContent=d?trunc(d,120):'Your description appears here.';
+  }
+  ['ttl','desc'].forEach(function(id){$(id).addEventListener('input',update)});
+  $('clear').addEventListener('click',function(){$('ttl').value='';$('desc').value='';update();$('ttl').focus()});
+  $('copy').addEventListener('click',function(){
+    var b=this,tag='<meta name="description" content="'+esc($('desc').value)+'">';
+    function done(m){b.textContent=m;setTimeout(function(){b.textContent='Copy HTML tag'},1500)}
+    try{navigator.clipboard.writeText(tag).then(function(){done('Copied')},function(){done('Copy failed')})}
+    catch(e){done('Copy failed')}
+  });
+  update();
+
+})();
+</script>
+</body>
+</html>
