@@ -94,7 +94,7 @@ footer a{color:inherit;margin-right:14px}
     <ul>
       <li><strong>UPPERCASE</strong> makes every letter a capital, handy for labels and short emphasis.</li>
       <li><strong>lowercase</strong> makes every letter small, useful for cleaning up text copied in all caps.</li>
-      <li><strong>Title Case</strong> capitalizes the main words for headings, and keeps short words like “a,” “of,” and “the” lowercase unless they come first.</li>
+      <li><strong>Title Case</strong> capitalizes the main words for headings, and keeps short words like “a,” “of,” and “the” lowercase unless they come first, come last, or follow a colon or question mark. Longer prepositions such as “with” and “from” are capitalized. See <a href="https://wordcount.win/title-case-rules">Title Case Rules</a> for how the major style guides differ.</li>
       <li><strong>Sentence case</strong> capitalizes the first letter of each sentence and lowercases the rest.</li>
       <li><strong>camelCase</strong> joins words with no spaces and starts lowercase, like myVariableName.</li>
       <li><strong>PascalCase</strong> is the same but starts with a capital, like MyVariableName.</li>
@@ -133,11 +133,15 @@ footer a{color:inherit;margin-right:14px}
     upper:function(s){return s.toUpperCase()},
     lower:function(s){return s.toLowerCase()},
     title:function(s){
-      var i=0;
-      return s.toLowerCase().replace(/[A-Za-z0-9][A-Za-z0-9'’]*/g,function(w){
-        var first=(i++===0);
-        return (!first&&small.has(w))?w:w.charAt(0).toUpperCase()+w.slice(1);
-      });
+      return s.split('\n').map(function(line){
+        return line.toLowerCase().replace(/[A-Za-z0-9][A-Za-z0-9'’]*/g,function(w,off,str){
+          var before=str.slice(0,off),after=str.slice(off+w.length);
+          var first=!/[A-Za-z0-9]/.test(before);
+          var afterColon=/[:?!]\s*["“‘'(]*$/.test(before);
+          var last=!/[A-Za-z0-9]/.test(after);
+          return (small.has(w)&&!first&&!afterColon&&!last)?w:w.charAt(0).toUpperCase()+w.slice(1);
+        });
+      }).join('\n');
     },
     sentence:function(s){
       return s.toLowerCase().replace(/(^\s*|[.!?]\s+|\n\s*)([a-z])/g,function(m,a,b){return a+b.toUpperCase()});
