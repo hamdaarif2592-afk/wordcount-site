@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Write a Good URL Slug (Rules, Examples, Generator)</title>
+<meta name="description" content="How to write a good URL slug: use hyphens, lowercase, and a few descriptive words. See the rules, good and bad examples, and try a free slug generator.">
+<link rel="canonical" href="https://wordcount.win/how-to-write-a-good-url-slug">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#EEF2F7; --surface:#FFFFFF; --ink:#16213A; --muted:#5B6683; --line:#D5DCE8; --accent:#2446D6; --accent-ink:#FFFFFF;
+  --head:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--bg:#0F1524;--surface:#18203A;--ink:#E8ECF6;--muted:#9AA5C4;--line:#2B3556;--accent:#7C95FF;--accent-ink:#0F1524}
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0F1524;--surface:#18203A;--ink:#E8ECF6;--muted:#9AA5C4;--line:#2B3556;--accent:#7C95FF;--accent-ink:#0F1524}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65}
+main{max-width:920px;margin:0 auto;padding:28px 18px 120px}
+h1{font-family:var(--head);font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-family:var(--head);font-size:1.4rem;margin:36px 0 8px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 22px;max-width:60ch}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:.95rem}
+.opts select,.opts input[type=number]{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.opts input[type=number]{width:5.5em}
+.opts label.chk{display:flex;gap:6px;align-items:center}
+textarea{display:block;width:100%;min-height:280px;resize:vertical;border:0;padding:18px;background:transparent;color:var(--ink);font:inherit;line-height:1.7}
+textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+button{font:600 .9rem var(--head);padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ad{margin:22px 0 0}
+.other{margin-top:28px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.other a{color:var(--accent);font-weight:600}
+article p,article li{max-width:68ch}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer a{color:inherit;margin-right:14px}
+
+.opts input[type=text]{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+textarea.in{min-height:140px;border-bottom:1px solid var(--line)}
+textarea.outp{min-height:140px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:12px 14px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--head);font-size:clamp(1.3rem,4vw,2rem);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted)}
+.plat{padding:6px 16px 14px}
+.row{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr auto;gap:6px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.95rem}
+.row:first-child{border-top:0}
+.track{height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent)}
+.row.over .fill{background:#D13B3B}
+.row.over .cnt{color:#D13B3B;font-weight:600}
+.cnt{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}.row{grid-template-columns:1fr auto}.track{grid-column:1/-1;order:3}}
+.pvlabel{padding:10px 16px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.pv{padding:6px 16px 14px;white-space:pre-wrap;word-break:break-word;font-size:.98rem}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.hdr{max-width:920px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.site-header nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.site-header nav a{font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.site-header a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2072708351523444"
+     crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should a URL slug use hyphens or underscores?", "acceptedAnswer": {"@type": "Answer", "text": "Hyphens. Google recommends separating words with hyphens, because they clearly mark a word boundary, while underscores are often used to join words together."}}, {"@type": "Question", "name": "How long should a URL slug be?", "acceptedAnswer": {"@type": "Answer", "text": "There is no fixed limit, but shorter is easier to read, share, and remember. A few descriptive words is usually enough, and very long addresses can get cut off in messages and search results."}}, {"@type": "Question", "name": "Should I remove small words like “the” and “of”?", "acceptedAnswer": {"@type": "Answer", "text": "It’s optional. Removing them can shorten a slug, so do it when the meaning stays clear. Keep them if removing them would make the slug confusing."}}, {"@type": "Question", "name": "Can I use capital letters in a slug?", "acceptedAnswer": {"@type": "Answer", "text": "You can, but it’s best not to. Google treats URLs as case sensitive, so /Apple and /apple can count as different addresses. Using lowercase everywhere avoids that problem."}}, {"@type": "Question", "name": "Can I change a slug after the page is published?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but set up a permanent (301) redirect from the old address to the new one. Otherwise old links and bookmarks break, and you can lose the page’s visibility in search."}}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="hdr"><a class="brand" href="https://wordcount.win/">Word Counter</a><nav aria-label="Main"><a href="https://wordcount.win/tools">Tools</a><a href="https://wordcount.win/guides" aria-current="page">Guides</a><a href="https://wordcount.win/about">About</a><a href="https://wordcount.win/contact">Contact</a></nav></div></header>
+<main>
+  <h1>How to Write a Good URL Slug</h1>
+  <p class="lede">The rules for clean, readable web addresses, with examples. Try your own title in the generator below.</p>
+  <section class="tool" aria-label="Slug generator">
+    <label for="in" style="position:absolute;left:-9999px">Text to convert</label>
+    <textarea class="in" id="in" placeholder="Type a title or phrase. Use one line per slug."></textarea>
+    <div class="opts">
+      <label for="sep">Separator</label>
+      <select id="sep"><option value="-">Hyphen (-)</option><option value="_">Underscore (_)</option></select>
+      <label for="max">Max length</label>
+      <input id="max" type="number" min="0" placeholder="None">
+      <label class="chk"><input id="lc" type="checkbox" checked> Lowercase</label>
+      <label class="chk"><input id="stop" type="checkbox"> Remove small words (a, the, of)</label>
+    </div>
+    <label for="out" style="position:absolute;left:-9999px">Slug</label>
+    <textarea class="outp" id="out" readonly placeholder="Your slug appears here"></textarea>
+    <div class="bar"><button class="primary" id="copy" type="button">Copy slug</button><button id="clear" type="button">Clear</button></div>
+  </section>
+  <!-- Ad slot: paste your ad unit here once approved -->
+  <div class="ad" id="ad-slot"></div>
+
+  <div class="other">More free tools: <a href="https://wordcount.win/">Word Counter</a>, <a href="https://wordcount.win/character-counter">Character Counter</a>, <a href="https://wordcount.win/case-converter">Case Converter</a>, <a href="https://wordcount.win/slug-generator">Slug Generator</a>, <a href="https://wordcount.win/lorem-ipsum">Lorem Ipsum Generator</a> and <a href="https://wordcount.win/remove-duplicate-lines">Remove Duplicate Lines</a>.</div>
+
+  <article>
+    <h2>The short answer</h2>
+    <p>A good URL slug is <strong>short, descriptive, lowercase, and separated by hyphens</strong>, like <em>example.com/blog/how-to-write-a-url-slug</em>. It should tell a person what the page is about in a few readable words, without symbols, dates that will go out of date, or long strings of numbers. Try your own title in the generator above.</p>
+    <h2>What is a URL slug?</h2>
+    <p>The slug is the part of a web address that names a specific page. In <em>example.com/blog/my-first-post</em>, the slug is <strong>my-first-post</strong>. On some platforms, such as WordPress, the full address is called the permalink, and you edit the slug part.</p>
+    <h2>Rules for a good slug</h2>
+    <ol>
+      <li><strong>Use readable words.</strong> Google recommends descriptive words instead of long ID numbers, so <em>/remove-duplicate-lines</em> beats <em>/p?id=48291</em>.</li>
+      <li><strong>Separate words with hyphens.</strong> Google recommends hyphens over underscores, because hyphens clearly signal a word boundary. Don’t run the words together, as in <em>removeduplicatelines</em>.</li>
+      <li><strong>Use lowercase.</strong> Google treats URLs as case sensitive, so <em>/APPLE</em> and <em>/apple</em> can be different pages. Stick to lowercase everywhere.</li>
+      <li><strong>Keep it short.</strong> There is no strict length limit, but a few words that describe the page are easier to read and share. Drop filler words like “the” and “of” when the meaning stays clear.</li>
+      <li><strong>Put the main topic in, naturally.</strong> Name what the page is about, and don’t stuff in extra keywords. <em>/word-counter</em> is better than <em>/best-free-online-word-counter-tool-for-counting-words</em>.</li>
+      <li><strong>Avoid special characters and spaces.</strong> Stick to plain letters, numbers, and hyphens. Accented letters are converted to plain ones in the generator above.</li>
+      <li><strong>Skip dates and numbers that will age.</strong> A slug like <em>/best-tools-2026</em> looks stale next year, unless the date really matters.</li>
+      <li><strong>Avoid extra parameters.</strong> Google recommends keeping parameters in addresses to a minimum, since they can create many URLs for the same content.</li>
+    </ol>
+    <h2>Good and bad examples</h2>
+    <ul>
+      <li><strong>Unreadable:</strong> /p?id=48291 → <strong>better:</strong> /remove-duplicate-lines</li>
+      <li><strong>Underscores and capitals:</strong> /Remove_Duplicate_Lines → <strong>better:</strong> /remove-duplicate-lines</li>
+      <li><strong>Too long:</strong> /the-best-free-online-word-counter-tool-for-counting-words-and-characters → <strong>better:</strong> /word-counter</li>
+      <li><strong>Words run together:</strong> /titlecaserules → <strong>better:</strong> /title-case-rules</li>
+      <li><strong>Symbols and spaces:</strong> /Café Menu &amp; Prices → <strong>better:</strong> /cafe-menu-and-prices</li>
+    </ul>
+    <h2>Slugs for names and products</h2>
+    <p>For a person’s name, use the plain-letter version: “María José García” becomes <em>maria-jose-garcia</em>. For a product, use the brand and the product name, and add a short descriptor only if several products share a name. If your audience searches in another language, Google recommends using words in that language, and addresses with non-English characters need to be percent encoded when you link to them.</p>
+    <h2>Changing a slug after publishing</h2>
+    <p>Try to pick a good slug the first time. If you must change one, set up a <strong>permanent (301) redirect</strong> from the old address to the new one, so visitors and search engines end up on the right page. Don’t change slugs just for small improvements.</p>
+    <h2>A quick checklist</h2>
+    <ul>
+      <li>Lowercase letters, numbers, and hyphens only</li>
+      <li>Describes the page in a few readable words</li>
+      <li>No IDs, dates, or symbols that don’t help</li>
+      <li>Unique for each page</li>
+      <li>Redirected if it ever changes</li>
+    </ul>
+    <h2>Frequently asked questions</h2>
+    <p><strong>Should a URL slug use hyphens or underscores?</strong> Hyphens. Google recommends separating words with hyphens, because they clearly mark a word boundary, while underscores are often used to join words together.</p>
+    <p><strong>How long should a URL slug be?</strong> There is no fixed limit, but shorter is easier to read, share, and remember. A few descriptive words is usually enough, and very long addresses can get cut off in messages and search results.</p>
+    <p><strong>Should I remove small words like “the” and “of”?</strong> It’s optional. Removing them can shorten a slug, so do it when the meaning stays clear. Keep them if removing them would make the slug confusing.</p>
+    <p><strong>Can I use capital letters in a slug?</strong> You can, but it’s best not to. Google treats URLs as case sensitive, so /Apple and /apple can count as different addresses. Using lowercase everywhere avoids that problem.</p>
+    <p><strong>Can I change a slug after the page is published?</strong> Yes, but set up a permanent (301) redirect from the old address to the new one. Otherwise old links and bookmarks break, and you can lose the page’s visibility in search.</p>
+    <p>Want to convert a whole list of titles at once? The <a href="https://wordcount.win/slug-generator">Slug Generator</a> handles one title per line.</p>
+  </article>
+
+  <footer>
+    <a href="https://wordcount.win/">Word Counter</a><a href="https://wordcount.win/character-counter">Character Counter</a><a href="https://wordcount.win/case-converter">Case Converter</a><a href="https://wordcount.win/slug-generator">Slug Generator</a><a href="https://wordcount.win/lorem-ipsum">Lorem Ipsum</a><a href="https://wordcount.win/remove-duplicate-lines">Duplicate Lines</a><a href="https://wordcount.win/about">About</a><a href="https://wordcount.win/contact">Contact</a><a href="https://wordcount.win/privacy">Privacy</a><a href="https://wordcount.win/terms">Terms</a>
+    <p>© 2026 Word Counter. Free to use. See our <a href="https://wordcount.win/privacy">privacy policy</a> and <a href="https://wordcount.win/terms">terms</a>.</p>
+  </footer>
+</main>
+
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+
+  var STOP=new Set("a an and the of to in on at for by or but is are was were be as it its this that with from".split(" "));
+  function slugify(s){
+    var sep=$('sep').value;
+    s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ');
+    if($('lc').checked)s=s.toLowerCase();
+    var w=s.replace(/[^A-Za-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);
+    if($('stop').checked){var f=w.filter(function(x){return !STOP.has(x.toLowerCase())});if(f.length)w=f}
+    var r=w.join(sep), m=parseInt($('max').value,10);
+    if(m>0&&r.length>m){r=r.slice(0,m);var cut=r.lastIndexOf(sep);if(cut>m*0.6)r=r.slice(0,cut);r=r.replace(new RegExp('\\'+sep+'+$'),'')}
+    return r;
+  }
+  function update(){$('out').value=$('in').value.split(/\n/).map(slugify).join("\n")}
+  ['in','sep','max','lc','stop'].forEach(function(id){$(id).addEventListener(id==='sep'||id==='lc'||id==='stop'?'change':'input',update)});
+  $('clear').addEventListener('click',function(){$('in').value='';update();$('in').focus()});
+  $('copy').addEventListener('click',function(){
+    var b=this;
+    function done(m){b.textContent=m;setTimeout(function(){b.textContent='Copy slug'},1500)}
+    try{navigator.clipboard.writeText($('out').value).then(function(){done('Copied')},function(){$('out').select();done('Select and copy')})}
+    catch(e){$('out').select();done('Select and copy')}
+  });
+  update();
+
+
+
+})();
+</script>
+</body>
+</html>
